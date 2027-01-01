@@ -174,7 +174,9 @@ pub inline fn upcast(comptime T: type, value: anytype) blk: {
     if (!isClassPtr(U)) {
         @compileError("upcast expects a class pointer type as the source value, found '" ++ @typeName(U) ++ "'");
     }
-    if (@typeInfo(T) == .optional and @typeInfo(U) != .optional or @typeInfo(T) != .optional and @typeInfo(U) == .optional) {
+    if ((@typeInfo(T) == .optional and @typeInfo(U) != .optional) or
+        (@typeInfo(T) != .optional and @typeInfo(U) == .optional))
+    {
         @compileError("upcast expects that if one argument is an optional pointer, the other is an optional pointer. found '" ++ @typeName(T) ++ "' and '" ++ @typeName(U) ++ "'");
     }
 
